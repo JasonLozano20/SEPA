@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SEPA | Resultados</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="logo">SEPA</div>
+        <span>Sistema Experto de Primeros Auxilios</span>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="bienvenida">
+            <p class="etiqueta">RESULTADO DE LA EVALUACIÓN</p>
+
+            <h1>{{ nombre_emergencia }}</h1>
+
+            <p class="descripcion">
+                El motor de inferencia ha evaluado las respuestas
+                proporcionadas.
+            </p>
+        </section>
+
+        {% if resultado.hay_resultado %}
+
+            {% for regla in resultado.resultados %}
+
+                <section class="tarjeta-resultado">
+
+                    <span class="codigo-regla">
+                        Regla aplicada: {{ regla.codigo }}
+                    </span>
+
+                    <h2>{{ regla.nombre }}</h2>
+
+                    <p>
+                        {{ regla.recomendacion }}
+                    </p>
+
+                </section>
+
+            {% endfor %}
+
+        {% else %}
+
+            <section class="sin-resultados">
+                <h2>No se identificaron condiciones suficientes</h2>
+
+                <p>
+                    Las respuestas proporcionadas no activaron
+                    ninguna de las reglas establecidas en SEPA.
+                </p>
+
+                <p>
+                    Esto no descarta una lesión ni significa
+                    que no se necesite atención médica.
+                    Si existe preocupación, solicita una
+                    valoración profesional.
+                </p>
+            </section>
+
+        {% endif %}
+
+        <section class="advertencia">
+            <strong>Importante</strong>
+
+            <p>
+                SEPA es una herramienta educativa. No realiza
+                diagnósticos ni sustituye la valoración de
+                profesionales de la salud.
+                Ante una emergencia grave, solicita ayuda médica
+                de inmediato.
+            </p>
+        </section>
+
+        <a href="/" class="boton-principal enlace-boton">
+            Nueva evaluación
+        </a>
+        <section class="emergencias">
+            <h2>¿Necesitas ayuda inmediata?</h2>
+            <p>
+            Si se trata de una emergencia grave, comunícate
+            con los servicios de emergencia.
+            </p>
+
+            <a href="tel:911" class="boton-emergencia">
+            Llamar al 911
+            </a>
+
+            <small>Emergencias — Cruz Roja y servicios de atención.</small>
+        </section>
+
+    </main>
+
+    <footer>
+        SEPA · Sistema Experto de Primeros Auxilios
+    </footer>
+
+</body>
+</html>

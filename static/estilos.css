@@ -1,0 +1,413 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #263445;
+    min-height: 100vh;
+}
+
+/* Encabezado */
+
+.encabezado {
+    background: #ffffff;
+    padding: 18px 8%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid #e4e9f0;
+}
+
+.logo {
+    background: #d93645;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 10px 13px;
+    border-radius: 10px;
+}
+
+.encabezado span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Contenedor principal */
+
+.contenedor {
+    width: 90%;
+    max-width: 850px;
+    margin: 45px auto;
+}
+
+/* Bienvenida */
+
+.bienvenida {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.icono-principal {
+    background: #fdebed;
+    color: #d93645;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 42px;
+    font-weight: bold;
+    margin: 0 auto 20px;
+}
+
+.etiqueta {
+    color: #d93645;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.bienvenida h1 {
+    font-size: 34px;
+    margin-bottom: 14px;
+}
+
+.descripcion {
+    color: #697789;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 550px;
+    margin: auto;
+}
+
+/* Selección de emergencia */
+
+.seleccion h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.texto-secundario {
+    color: #758194;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.seleccion form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tarjeta {
+    background: white;
+    border: 1px solid #e1e7ef;
+    border-radius: 12px;
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tarjeta:hover {
+    border-color: #d93645;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 16px rgba(0,0,0,0.06);
+}
+
+.icono {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    background: #fdebed;
+    color: #d93645;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    font-size: 25px;
+}
+
+.contenido-tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+}
+
+.contenido-tarjeta strong {
+    font-size: 16px;
+    color: #263445;
+}
+
+.contenido-tarjeta small {
+    color: #758194;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+.flecha {
+    font-size: 28px;
+    color: #9ba6b4;
+}
+
+/* Advertencia */
+
+.advertencia {
+    background: #fff7e8;
+    border: 1px solid #f1dfb9;
+    border-radius: 10px;
+    padding: 17px;
+    margin-top: 30px;
+}
+
+.advertencia strong {
+    color: #956515;
+    font-size: 14px;
+}
+
+.advertencia p {
+    color: #76613c;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 7px;
+}
+
+/* Pie de página */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8994a3;
+    font-size: 12px;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 600px) {
+
+    .encabezado {
+        padding: 14px 5%;
+    }
+
+    .encabezado span {
+        font-size: 12px;
+    }
+
+    .contenedor {
+        width: 90%;
+        margin: 35px auto;
+    }
+
+    .bienvenida h1 {
+        font-size: 28px;
+    }
+
+    .descripcion {
+        font-size: 14px;
+    }
+
+    .seleccion h2 {
+        font-size: 19px;
+    }
+
+    .tarjeta {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .contenido-tarjeta small {
+        font-size: 12px;
+    }
+}
+
+/* CUESTIONARIOS SEPA */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.pregunta {
+    background: white;
+    border: 1px solid #e1e7ef;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.pregunta h3 {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.opciones {
+    display: flex;
+    gap: 12px;
+}
+
+.opcion {
+    flex: 1;
+    cursor: pointer;
+}
+
+.opcion input {
+    position: absolute;
+    opacity: 0;
+}
+
+.opcion span {
+    display: block;
+    text-align: center;
+    padding: 13px;
+    border: 1px solid #dce3ec;
+    border-radius: 9px;
+    font-weight: bold;
+    color: #526174;
+    transition: 0.2s;
+}
+
+.opcion input:checked + span {
+    background: #fdebed;
+    border-color: #d93645;
+    color: #d93645;
+}
+
+.opcion input:focus-visible + span {
+    outline: 3px solid #9dbcf5;
+    outline-offset: 2px;
+}
+
+.boton-principal {
+    width: 100%;
+    background: #d93645;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.boton-principal:hover {
+    background: #b92535;
+}
+
+.enlace-regreso {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #d93645;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+.tarjeta-resultado {
+    background: white;
+    border: 1px solid #e1e7ef;
+    border-left: 5px solid #d93645;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.codigo-regla {
+    color: #d93645;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.tarjeta-resultado h2 {
+    font-size: 18px;
+    margin: 12px 0;
+}
+
+.tarjeta-resultado p {
+    color: #526174;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.sin-resultados {
+    background: #fff7e8;
+    border: 1px solid #f1dfb9;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.sin-resultados h2 {
+    color: #956515;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.sin-resultados p {
+    color: #76613c;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+.enlace-boton {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+}
+
+.emergencias {
+    margin: 30px auto;
+    padding: 22px;
+    max-width: 600px;
+    text-align: center;
+    background-color: #fff5f5;
+    border: 1px solid #f0bcbc;
+    border-radius: 12px;
+}
+
+.emergencias h2 {
+    color: #b42318;
+    margin-bottom: 10px;
+}
+
+.emergencias p {
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.boton-emergencia {
+    display: inline-block;
+    padding: 13px 25px;
+    background-color: #c62828;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.boton-emergencia:hover {
+    background-color: #a51d1d;
+}
+
+.emergencias small {
+    display: block;
+    margin-top: 14px;
+    color: #555;
+}
+
+

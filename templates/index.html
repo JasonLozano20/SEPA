@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEPA | Primeros auxilios</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="logo">SEPA</div>
+        <span>Sistema Experto de Primeros Auxilios</span>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="bienvenida">
+            <div class="icono-principal">+</div>
+
+            <p class="etiqueta">ASISTENTE DE PRIMEROS AUXILIOS</p>
+
+            <h1>Bienvenido a SEPA</h1>
+
+            <p class="descripcion">
+                Selecciona el tipo de emergencia para iniciar
+                una evaluación y recibir orientación inicial.
+            </p>
+        </section>
+
+        <section class="seleccion">
+
+            <h2>¿Qué tipo de emergencia se presenta?</h2>
+
+            <p class="texto-secundario">
+                Selecciona una de las siguientes opciones.
+            </p>
+
+            <form action="/evaluacion" method="POST">
+
+                <button class="tarjeta" type="submit"
+                        name="emergencia" value="quemaduras">
+                    <span class="icono">♨</span>
+                    <span class="contenido-tarjeta">
+                        <strong>Quemaduras</strong>
+                        <small>Evaluación de lesiones causadas por calor,
+                        electricidad o sustancias químicas.</small>
+                    </span>
+                    <span class="flecha">›</span>
+                </button>
+
+                <button class="tarjeta" type="submit"
+                        name="emergencia" value="heridas">
+                    <span class="icono">✚</span>
+                    <span class="contenido-tarjeta">
+                        <strong>Cortes y heridas</strong>
+                        <small>Evaluación de sangrado, profundidad
+                        y objetos incrustados.</small>
+                    </span>
+                    <span class="flecha">›</span>
+                </button>
+
+                <button class="tarjeta" type="submit"
+                        name="emergencia" value="fractura">
+                    <span class="icono">▱</span>
+                    <span class="contenido-tarjeta">
+                        <strong>Posible fractura</strong>
+                        <small>Evaluación de dolor, inflamación,
+                        hematomas y deformidad.</small>
+                    </span>
+                    <span class="flecha">›</span>
+                </button>
+
+            </form>
+        </section>
+
+        <section class="advertencia">
+            <strong>Importante</strong>
+            <p>
+                SEPA es una herramienta educativa de orientación inicial.
+                No realiza diagnósticos ni sustituye la valoración de
+                profesionales de la salud. Ante una emergencia grave,
+                solicita ayuda médica de inmediato.
+            </p>
+        </section>
+        <section class="emergencias">
+            <h2>¿Necesitas ayuda inmediata?</h2>
+            <p>
+            Si se trata de una emergencia grave, comunícate
+            con los servicios de emergencia.
+            </p>
+
+            <a href="tel:911" class="boton-emergencia">
+            Llamar al 911
+            </a>
+
+         <small>Emergencias — Cruz Roja y servicios de atención.</small>
+        </section>
+
+    </main>
+
+    <footer>
+        SEPA · Sistema Experto de Primeros Auxilios
+    </footer>
+
+</body>
+</html>

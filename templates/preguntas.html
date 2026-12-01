@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEPA | Evaluación</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="logo">SEPA</div>
+        <span>Sistema Experto de Primeros Auxilios</span>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="bienvenida">
+            <p class="etiqueta">EVALUACIÓN INICIAL</p>
+
+            <h1>{{ nombre_emergencia }}</h1>
+
+            <p class="descripcion">
+                Responde las siguientes preguntas según
+                la situación de la persona.
+            </p>
+        </section>
+
+        <form action="/resultado" method="POST" class="formulario">
+
+            <input type="hidden"
+                   name="emergencia"
+                   value="{{ emergencia }}">
+
+            {% for pregunta in preguntas %}
+
+                <section class="pregunta">
+                    <h3>
+                        {{ loop.index }}. {{ pregunta.texto }}
+                    </h3>
+
+                    <div class="opciones">
+
+                        <label class="opcion">
+                            <input type="radio"
+                                   name="{{ pregunta.variable }}"
+                                   value="si"
+                                   required>
+                            <span>Sí</span>
+                        </label>
+
+                        <label class="opcion">
+                            <input type="radio"
+                                   name="{{ pregunta.variable }}"
+                                   value="no"
+                                   required>
+                            <span>No</span>
+                        </label>
+
+                    </div>
+                </section>
+
+            {% endfor %}
+
+            <button type="submit" class="boton-principal">
+                Evaluar respuestas
+            </button>
+
+        </form>
+
+        <section class="advertencia">
+            <strong>Importante</strong>
+            <p>
+                Este cuestionario proporciona orientación educativa.
+                No sustituye la atención médica profesional.
+                Ante una emergencia grave, solicita ayuda médica
+                de inmediato.
+            </p>
+        </section>
+
+        <a href="/" class="enlace-regreso">
+            Regresar al inicio
+        </a>
+
+    </main>
+
+    <footer>
+        SEPA · Sistema Experto de Primeros Auxilios
+    </footer>
+
+</body>
+</html>
